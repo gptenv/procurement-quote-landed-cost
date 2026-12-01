@@ -1,0 +1,71 @@
+{
+  "request": {
+    "demand": 100,
+    "max_lead_days": 7,
+    "quotes": [
+      {
+        "supplier": "A",
+        "min_order": 20,
+        "lead_days": 6,
+        "freight_cents": 500,
+        "extra_unit_cents": 30,
+        "tiers": [
+          {
+            "from_units": 20,
+            "unit_cents": 500
+          },
+          {
+            "from_units": 100,
+            "unit_cents": 400
+          }
+        ]
+      },
+      {
+        "supplier": "B",
+        "min_order": 1,
+        "lead_days": 4,
+        "freight_cents": 0,
+        "extra_unit_cents": 0,
+        "tiers": [
+          {
+            "from_units": 1,
+            "unit_cents": 430
+          }
+        ]
+      },
+      {
+        "supplier": "C",
+        "min_order": 1,
+        "lead_days": 8,
+        "freight_cents": 0,
+        "extra_unit_cents": 0,
+        "tiers": [
+          {
+            "from_units": 1,
+            "unit_cents": 399
+          }
+        ]
+      }
+    ]
+  },
+  "result": {
+    "ranked": [
+      {
+        "supplier": "B",
+        "unit_cents": 430,
+        "landed_cents": 43000
+      },
+      {
+        "supplier": "A",
+        "unit_cents": 400,
+        "landed_cents": 43500
+      }
+    ],
+    "excluded": [
+      {
+        "supplier": "C",
+        "reason": "lead_time"
+      }
+    ]
+  }
+}

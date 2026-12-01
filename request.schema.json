@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "demand": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "max_lead_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3660
+    },
+    "quotes": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "supplier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "min_order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "lead_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3660
+          },
+          "freight_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "extra_unit_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "tiers": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_units": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "unit_cents": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                }
+              },
+              "required": [
+                "from_units",
+                "unit_cents"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "supplier",
+          "min_order",
+          "lead_days",
+          "freight_cents",
+          "extra_unit_cents",
+          "tiers"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "demand",
+    "max_lead_days",
+    "quotes"
+  ],
+  "additionalProperties": false
+}
